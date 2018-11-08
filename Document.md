@@ -60,4 +60,4 @@ validate(data, options)
 See [Skeletons static function][static]
 
 [define schema]:https://github.com/timtnleeProject/skeletons#define-schema
-[static]:https://timtnleeproject.github.io/skeletons/static
+[static]:https://github.com/timtnleeProject/skeletons/wiki/Skeletons-Static-function
