@@ -1,19 +1,166 @@
 # Skeletons static function
 
-## define schema
+## same options
 
-Every define schema function has a `options` argument that has at least three basic property :
+Every schema defined function has a `options` argument that has at least three basic property :
 
-|name|description|type|default|
-|-|-|-|-|
-|options.required|If data is undefined, validation will fail.|Boolean|true|
-|options.default|Allow you to defined a different ||
+### options.required
 
-## Number
+* type: `Boolean`
+* default: `true`
 
-## Boolean
+If data is undefined, validation will fail.
 
-## Null
+```js
+new Skeletons({
+  a: Number
+}).validate({})
+// data.a got undefined, validation filed
+```
 
-## Array
+to allow undefined value, set required to false
 
+```js
+new Skeletons({
+  a: Skeletons.Number({
+    required: false
+  })
+})
+```
+
+### options.default
+
+* type: `Any`
+* default: `undefined`
+
+Allow you to defined a exact value (except undefined), which can be different from your type.
+
+Sometimes your data type might be different when it representing a "empty" value, for example using `null` when there's no object.
+
+```js
+new Skeletons(Skeletons.Object({
+  default: null
+}))
+```
+
+### options.validator
+
+* type: `Function`
+* default: `null`
+
+Passing a function as a validate rule which **return `true` or `false`**.
+
+```js
+validator(value, data)
+```
+
+First parameter **value** is the value at data position mapping to your schema,
+
+the second parameter **data** represent the whole data you're validating.
+
+```js
+const datasource = {
+  a: 120,
+  b: 240
+}
+
+new Skeletons({
+  a: Skeletons.Number({
+    validator: (val, data) => {
+     // in this case, val = 120, data = datasource
+     return val === data.b*2
+    }
+  }),
+  b: Number
+})
+```
+
+## schema defined functions
+
+Below are schema defined functions and their extra options
+
+### Skeletons.Number
+
+define a number
+
+**options.allowNaN**
+* type: `Boolean`
+* default: `true`
+allow a `NaN` value.
+
+### Skeletons.Boolean
+
+define a Boolean
+
+### Skeletons.Null
+
+define a `null` value. See [Must Know](https://github.com/timtnleeProject/skeletons#must-know).
+
+### Skeletons.Array
+
+define an Array
+
+**options.item**
+* type: [Schema](https://github.com/timtnleeProject/skeletons#define-schema)
+
+Define schema for every item in this array.
+
+For example, a series of coordinate: 
+```js
+new Skeletons(Skeletons.Array({
+  item: {
+    x: Skeletons.Number({ allowNaN:false }),
+    y: Skeletons.Number({ allowNaN:false }),
+  }
+}))
+//[ {x:1, y:4}, {x:23, y:48} ]
+```
+
+### Skeletons.Object
+
+define a object `{}`
+
+**options.class**
+* type: `Function`
+Define object to be instance of this class.
+
+```js
+new Skeletons(Skeletons.Object({
+  class: Date
+})).validate(new Date())
+```
+
+**options.object**
+* type: [object-literal schema](https://github.com/timtnleeProject/skeletons#use-object-literal-to-define-keysvalues)
+Define keys and schema for each key of this object.
+
+```js
+new Skeletons(Skeletons.Object({
+  default: null,
+  object: {
+    a: Number
+  }
+})).validate({
+  a: 1
+})
+```
+
+### Skeletons.MapObject
+
+### Skeletons.Any
+
+define value that can be any value(except undefined).
+
+**options.include**
+* type: `[Schema, Schema,...]`
+a list of [schema](https://github.com/timtnleeProject/skeletons#define-schema), if data matches one of them, validation success, otherwise validation failed.
+
+**options.exclude**
+* type: `[Schema, Schema,...]`
+a list of [schema](https://github.com/timtnleeProject/skeletons#define-schema), if data matches one of them, validation failed.
+
+options.exclude and options.include cannot be set in same schema.
+
+### Skeletons.Function
+
+define a function
