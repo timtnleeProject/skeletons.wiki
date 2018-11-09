@@ -150,6 +150,36 @@ new Skeletons(Skeletons.Object({
 
 ### Skeletons.MapObject
 
+You might use an mapping object, which has dynamic keys.
+Using MapObject to allow object that has any number of keys.
+
+**options.keyValidator**
+* type: `Function`
+
+If keys has specific pattern, you can pass a function to validate keys.
+ 
+```js
+keyValidator(key, data)
+```
+
+First parameter is the key string,
+the second parameter is whole data.
+
+**options.item**
+* type: [Schema](https://github.com/timtnleeProject/skeletons#define-schema)
+
+Define a schema for every key in object.
+
+```js
+new Skeletons.MapObject({
+  keyValidator: (key, _data) => key.length === 5,
+  item: Boolean
+}).validate({
+  sjdke: true,
+  cocpp: false,
+})
+```
+
 ### Skeletons.Any
 
 define value that can be any value(except undefined).
