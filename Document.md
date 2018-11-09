@@ -45,6 +45,8 @@ rule: {}
 validate(data, options)
 ```
 
+**return**: `rule`
+
 **arguments**:
 
 |name|desciption|type|default|
