@@ -85,6 +85,7 @@ define a number
 **options.allowNaN**
 * type: `Boolean`
 * default: `true`
+
 allow a `NaN` value.
 
 ### Skeletons.Boolean
@@ -121,10 +122,11 @@ new Skeletons(Skeletons.Array({
 
 ### Skeletons.Object
 
-define a object `{}`
+define an object `{}`
 
 **options.class**
 * type: `Function`
+
 Define object to be instance of this class.
 
 ```js
