@@ -46,7 +46,6 @@ new Skeletons(Skeletons.Object({
 ### options.validator
 
 * type: `Function`
-* default: `null`
 
 Passing a function as a validate rule which **return `true` or `false`**.
 
