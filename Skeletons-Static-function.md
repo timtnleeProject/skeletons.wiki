@@ -95,6 +95,10 @@ define a Boolean
 
 define a `null` value. See [Must Know](https://github.com/timtnleeProject/skeletons#must-know).
 
+### Skeletons.String
+
+define a string
+
 ### Skeletons.Array
 
 define an Array
