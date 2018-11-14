@@ -199,3 +199,19 @@ options.exclude and options.include cannot be set in same schema.
 ### Skeletons.Function
 
 define a function
+
+### Skeletons.Symbol
+
+define a Symbol
+
+## other function
+
+### Skeletons.typeof(data)
+
+**return**: string
+
+type of data, can be 'string','number','boolean','null','undefined','symbol','object','function','array',
+
+see [Must Know](https://github.com/timtnleeProject/skeletons#must-know)
+
+### Skele
