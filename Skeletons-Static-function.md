@@ -210,8 +210,6 @@ define a Symbol
 
 **return**: string
 
-type of data, can be 'string','number','boolean','null','undefined','symbol','object','function','array',
+type of data, can be `string`,`number`,`boolean`,`null`,`undefined`,`symbol`,`object`,`function`,`array`,
 
 see [Must Know](https://github.com/timtnleeProject/skeletons#must-know)
-
-### Skele
