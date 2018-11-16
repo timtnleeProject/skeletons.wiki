@@ -31,7 +31,7 @@ rule: {}
 |property|description|type|
 |-|-|-|
 |valid|After every validation this property will set to true or false to indicate validation status.|Boolean|
-|warnings|After every validation warning information will store in `rule.warnings`|Array|
+|warnings|After every validation warning information will store in `rule.warnings`. See [warnings][warn]|Array|
 |default.console|default setting: use console to log warning message.|Boolean|
 |default.throw|default setting: throw warning message|Boolean|
 |default.dataName|default setting: data name that display in warning message.|String|
@@ -63,3 +63,4 @@ See [Skeletons static function][static]
 
 [define schema]:https://github.com/timtnleeProject/skeletons#define-schema
 [static]:https://github.com/timtnleeProject/skeletons/wiki/Skeletons-Static-function
+[warn]:https://github.com/timtnleeProject/skeletons/wiki/Warnings
