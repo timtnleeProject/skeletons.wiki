@@ -150,6 +150,23 @@ new Skeletons(Skeletons.Object({
 })
 ```
 
+**options.extraKey**
+* type: `Boolean`
+* default: `false`
+
+0.0.7 new options, allow keys that are not defined in schema.
+
+```js
+new Skeletons(
+  Skeletons.Object({
+    extraKey: true,
+    object: {
+      a: Number
+    }
+  })
+).validate({a: 1, b: 'extra key allowed'})
+```
+
 ### Skeletons.MapObject
 
 You might use an mapping object, which has dynamic keys.
