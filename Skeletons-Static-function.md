@@ -43,6 +43,8 @@ new Skeletons(Skeletons.Object({
 }))
 ```
 
+Notice: if data equal to default value, Skeletons won't keep checking the types and validator of the data.
+
 ### options.validator
 
 * type: `Function`
