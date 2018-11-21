@@ -43,7 +43,9 @@ new Skeletons(Skeletons.Object({
 }))
 ```
 
-Notice: if data equal to default value, Skeletons won't keep checking the types and validator of the data.
+Notice: define `options.default` means that 
+
+if data value equal (strict equal `===`, so passing something like Object `{}` will not work) to this value, validation pass, and will not check other rules (validator, data type...).
 
 ### options.validator
 
