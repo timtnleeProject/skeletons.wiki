@@ -30,7 +30,7 @@ new Skeletons({
 
 ### options.default
 
-* type: `Any`
+* type: `Boolean`,`Number (Not NaN)`,`String`,`null`
 * default: `undefined`
 
 Allow you to defined a exact value (except undefined), which can be different from your type.
