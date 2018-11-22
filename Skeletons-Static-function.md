@@ -90,7 +90,14 @@ define a number
 * type: `Boolean`
 * default: `true`
 
-allow a `NaN` value.
+allow a `NaN` value or not.
+
+```js
+// defined calculable numbers
+const cal_schema = Skeletons.Number({
+  allowNaN: false
+})
+```
 
 ### Skeletons.Boolean
 
