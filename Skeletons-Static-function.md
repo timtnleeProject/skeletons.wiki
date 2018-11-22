@@ -118,7 +118,7 @@ define an Array
 **options.item**
 * type: [Schema](https://github.com/timtnleeProject/skeletons#define-schema)
 
-Define schema for every item in this array.
+Define schema for **every item** in this array.
 
 For example, a series of coordinate: 
 ```js
