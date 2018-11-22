@@ -28,3 +28,17 @@ warn object has four properties
 |7|Types Not Matched|include/exclude not match (Skeletons.Any)|
 |8|Class Not Matched|object not the instance of that class (Skeletons.Object)|
 |99|Wrong Schema|Invalid Schema|
+
+### Tips
+
+You can easily customize your log by turn off the default console, and use warnings information.
+
+```js
+const rule = new Skeletons(schema, { console: false })
+rule.validate(data)
+if(!rule.valid) {
+  rule.warnings.forEach(warn=>{
+    console.log(`[My Logs]: ${warn.type} ${warn.log}, ...`)
+  })
+}
+```
