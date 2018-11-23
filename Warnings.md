@@ -32,7 +32,7 @@ warn object has four properties
 
 ### Tips
 
-You can easily customize your log by turn off the default console, and use warnings information.
+You can customize your log by turn off the default console, and use warnings information.
 
 ```js
 const rule = new Skeletons(schema, { console: false })
