@@ -33,9 +33,9 @@ new Skeletons({
 * type: `Boolean`,`Number (Not NaN)`,`String`,`null`
 * default: `undefined`
 
-Allow you to defined a exact value (except undefined), which can be different from your type.
+Allow you to defined an exact value (except undefined), which can be different from your type.
 
-Sometimes your data type might be different when it representing a "empty" value, for example using `null` when there's no object.
+Sometimes your data type might be different when it representing an "empty" value, for example using `null` when there's no object.
 
 ```js
 new Skeletons(Skeletons.Object({
@@ -118,7 +118,7 @@ define an Array
 **options.item**
 * type: [Schema](https://github.com/timtnleeProject/skeletons#define-schema)
 
-Define schema for **every item** in this array.
+Define the schema for **every item** in this array.
 
 For example, a series of coordinate: 
 ```js
@@ -138,7 +138,7 @@ define an object `{}`
 **options.class**
 * type: `Function`
 
-Define object to be instance of this class.
+Define object to be an instance of this class.
 
 ```js
 new Skeletons(Skeletons.Object({
@@ -165,7 +165,7 @@ new Skeletons(Skeletons.Object({
 * type: `Boolean`
 * default: `false`
 
-0.0.7 new options, allow keys that are not defined in schema.
+0.0.7 new options, allow keys that are not defined in the schema.
 
 ```js
 new Skeletons(
@@ -180,25 +180,25 @@ new Skeletons(
 
 ### Skeletons.MapObject
 
-You might use an mapping object, which has dynamic keys.
-Using MapObject to allow object that has any number of keys.
+You might use a mapping object, which has dynamic keys.
+Using MapObject to allow an object that has any number of keys.
 
 **options.keyValidator**
 * type: `Function`
 
-If keys has specific pattern, you can pass a function to validate keys.
+If keys have a specific pattern, you can pass a function to validate keys.
  
 ```js
 keyValidator(key, data)
 ```
 
-First parameter is the key string,
-the second parameter is whole data.
+The first parameter is the key string,
+the second parameter is the whole data.
 
 **options.item**
 * type: [Schema](https://github.com/timtnleeProject/skeletons#define-schema)
 
-Define a schema for every key in object.
+Define a schema for every key in the object.
 
 ```js
 new Skeletons.MapObject({
@@ -212,7 +212,7 @@ new Skeletons.MapObject({
 
 ### Skeletons.Any
 
-define value that can be any value(except undefined).
+define a value that can be any type(except undefined).
 
 **options.include**
 * type: `[Schema, Schema,...]`
@@ -222,7 +222,7 @@ a list of [schema](https://github.com/timtnleeProject/skeletons#define-schema), 
 * type: `[Schema, Schema,...]`
 a list of [schema](https://github.com/timtnleeProject/skeletons#define-schema), if data matches one of them, validation failed.
 
-options.exclude and options.include cannot be set in same schema.
+`options.exclude` and `options.include` cannot be set in the same schema.
 
 ### Skeletons.Function
 
@@ -238,6 +238,6 @@ define a Symbol
 
 **return**: string
 
-type of data, can be `string`,`number`,`boolean`,`null`,`undefined`,`symbol`,`object`,`function`,`array`,
+type of data can be `string`,`number`,`boolean`,`null`,`undefined`,`symbol`,`object`,`function`,`array`,
 
 see [Must Know](https://github.com/timtnleeProject/skeletons#must-know)
