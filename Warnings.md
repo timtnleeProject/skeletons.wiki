@@ -23,7 +23,8 @@ warn object has four properties
 |-|-|-|
 |0|Unexpected Type|You define type `a` but got `b`|
 |2|Value invalid|validator return false|
-|5|Unknown Property|object key not defined|
+|4||array literal schema: array index not defined|
+|5|Unknown Property|object literal schema:object key not defined|
 |6|keyValidator failed|keyValidator return false (Skeletons.MapObject)|
 |7|Types Not Matched|include/exclude not match (Skeletons.Any)|
 |8|Class Not Matched|object not the instance of that class (Skeletons.Object)|
