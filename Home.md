@@ -135,3 +135,34 @@ const schema = Skeletons.MapObject({
   }
 })
 ```
+**access validator parameters correctly.**
+
+we want to access `data[k?].x` in validator but don't know the key
+
+```javascript
+const schema = Skeletons.MapObject({
+  item: {
+    a: Number,
+    b: Skeletons.Number({
+      validator: (v, d)=>{
+        //we want to access data[k?].x but don't know the key
+      }
+    })
+  } 
+})
+```
+separate the schema
+
+```javascript
+const child_schema = {
+  a: Number,
+  b: Skeletons.Number({
+    validator: (v, d)=>{
+      //now we can access d.a
+    }
+  })
+}
+const schema = Skeletons.MapObject({
+  item: child_schema
+}) 
+```
