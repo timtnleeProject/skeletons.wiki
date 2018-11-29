@@ -135,3 +135,6 @@ const schema = Skeletons.MapObject({
   }
 })
 ```
+
+#### Mapping Object "validator" option
+
