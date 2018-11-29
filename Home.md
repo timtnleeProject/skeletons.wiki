@@ -136,5 +136,72 @@ const schema = Skeletons.MapObject({
 })
 ```
 
-#### Mapping Object "validator" option
+#### Mapping Object keys
+
+Here's a data storing room information.
+
+```javascript
+const room = {
+  bkoop: {
+    id: 'bkoop',
+    inroom: 3,
+    members: ['Tim','Joe']
+  },
+  mmnqa: {
+    id: 'mmnqa',
+    inroom: 1,
+    members: ['Jeff']
+  }
+}
+```
+
+You define the schema, and find a problem:
+
+You want to validate 'inroom' to be the length of 'members', but the data is a map object, you don't know the keys.
+
+```javascript
+const rule = new Skeletons(Skeletons.MapObject({
+  keyValidator: (k, d)=>{
+    return k === d[k].id
+  },
+  item: {
+    id: String,
+    inroom: Skeletons.Number({
+      validator:(v,d)=>{
+        //don't know what key will be
+        //return v === d["??"].members.length
+      }
+    }),
+    members: Skeletons.Array({
+      item: String
+    })
+  }
+}))
+```
+
+You can use the validator/keyValidator `store` options
+
+```javascript
+const rule = new Skeletons(Skeletons.MapObject({
+  keyValidator: (k, d, store)=>{
+    store.room = d[k] //set store.room
+    return k === d[k].id
+  },
+  item: {
+    id: String,
+    inroom: Skeletons.Number({
+      validator:(v,d,store)=>{
+        return v === store.room.members.length //get store.room
+      }
+    }),
+    members: Skeletons.Array({
+      item: String
+    })
+  }
+}))
+```
+
+`store` exposes an object `{}` passes through all validation steps.
+
+Now you can validate the data.
 
