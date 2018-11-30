@@ -30,7 +30,7 @@ function myFunction(name, type, callback){
     })
     .validate(arguments)
     //...
-  }
+}
 
 myFunction('Hello')
 myFunction('Hello',0, function(){
