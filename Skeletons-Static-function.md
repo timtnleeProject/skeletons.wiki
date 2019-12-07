@@ -145,7 +145,7 @@ Defines a `null` value. See [Must Know](https://github.com/timtnleeProject/skele
 
 Defines a string.
 
-**option.match** (since 2.0.1)
+**option.match** (since 0.2.1)
 - type: `RegExp`
 
 Defines a regular expression that the string have to match.
