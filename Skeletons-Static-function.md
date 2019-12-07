@@ -127,7 +127,7 @@ const positiveNumberSchema = Skeletons.Number({
 The maximum value that the number can take.
 
 ```js
-// define a number that is bellow or equals the unsigned 8 bits limit (256)
+// define a number that is bellow or equals to the unsigned 8 bits integer limit (256)
 const numberBellowOrEquals256Schema = Skeletons.Number({
   max: 256
 })
@@ -151,10 +151,10 @@ Defines a string.
 Defines a regular expression that the string have to match.
 
 ```js
-// define words that contains only 'a', 'y' and 'k'
-new Skeletons(Skeletons.String({
-  match: /^[ayk]*$/
-})).validate('kayak')
+// define a word that contains only vowels
+const vowelsWordSchema = new Skeletons(Skeletons.String({
+  match: /^[aeiouy]*$/
+})
 ```
 
 **options.minLength** (since 0.2.1)
