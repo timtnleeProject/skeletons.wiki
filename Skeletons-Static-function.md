@@ -1,13 +1,78 @@
-# Skeletons static function
+# Skeletons static functions
 
-## same options
+## Table of Content
 
-Every schema defined function has a `options` argument that has at least three basic properties:
+- [Schema Factories](#schema-factories)
+  - [Skeletons.*](#skeletons)
+    - [options.default](#optionsdefault)
+    - [options.required](#optionsrequired)
+    - [options.strictEquals](#optionsstrictequals)
+    - [options.validator](#optionsvalidator)
+  - [Skeletons.Any](#skeletonsany)
+    - [options.exclude](#optionsexclude)
+    - [options.include](#optionsinclude)
+  - [Skeletons.Array](#skeletonsarray)
+    - [options.item](#optionsitem)
+    - [options.maxLength](#optionsmaxlength)
+    - [options.minLength](#optionsminlength)
+  - [Skeletons.Boolean](#skeletonsboolean)
+  - [Skeletons.Function](#skeletonsfunction)
+  - [Skeletons.MapObject](#skeletonsmapobject)
+    - [options.item](#optionsitem-1)
+    - [options.keyValidator](#optionskeyvalidator)
+  - [Skeletons.Null](#skeletonsnull)
+  - [Skeletons.Number](#skeletonsnumber)
+    - [options.allowNaN](#optionsallownan)
+    - [options.max](#optionsmax)
+    - [options.min](#optionsmin)
+  - [Skeletons.Object](#skeletonsobject)
+    - [options.class](#optionsclass)
+    - [options.extraKey](#optionsextrakey)
+    - [options.object](#optionsobject)
+  - [Skeletons.String](#skeletonsstring)
+    - [options.match](#optionsmatch)
+    - [options.maxLength](#optionsmaxlength-1)
+    - [options.minLength](#optionsminlength-1)
+  - [Skeletons.Symbol](#skeletonssymbol)
+- [Miscellaneous](#miscellaneous)
+  - [Skeletons.typeof](#skeletonstypeof)
 
-### options.required
+## Schema Factories
 
-* type: `Boolean`
-* default: `true`
+Schema Factories are functions that can be used to build schemas. Each schema factory has an `options` argument wich is an object.
+
+```js
+const schema = new Skeletons(Skeletons./* schema factory */({
+  /* first option name */: /* value */,
+  /* second option name */: /* value */,
+  /* etc... */
+}))
+```
+
+### Skeletons.*
+
+The `options` argument of any schema factory has, at least, these basic properties:
+
+#### options.default
+
+- **type**: `Boolean` | `Number` (≠ `NaN`) | `String` | `null`
+- **added in**: 0.0.0
+
+Allows you to define a default value (except `undefined`) which can have any type, because sometimes, your data type might be different when it represents an "empty" value. For example using `null` when there's no object.
+
+```js
+new Skeletons(Skeletons.Object({
+  default: null
+}))
+```
+
+Notice: Defined `options.default` means that if data equals (strict equal `===`, so passing something like Object `{}` will not work) to this value, validation will pass and that the other rules will not be checked (validator, data type...).
+
+#### options.required
+
+- **type**: `Boolean`
+- **default**: `true`
+- **added in**: 0.0.0
 
 If data is `undefined`, validation will fail.
 
@@ -28,24 +93,26 @@ new Skeletons({
 })
 ```
 
-### options.default
+#### options.strictEquals
 
-* type: `Boolean`,`Number` (not `NaN)`,`String`,`null`
-* default: `undefined`
+- **type**: `any`
+- **added in**: 0.2.1
 
-Allows you to define a default value (except `undefined`) which can have any type, because sometimes, your data type might be different when it represents an "empty" value. For example using `null` when there's no object.
+The data that we are verifying have to be equal to this value.
+
+Notice: `options.strictEquals` uses the `===` operator, so passing something like Object `{}` will not work.
 
 ```js
-new Skeletons(Skeletons.Object({
-  default: null
-}))
+// define a schema that match only `0`
+const nullNumberSchema = new Skeletons(Skeletons.Number({
+    strictEquals: 0
+});
 ```
 
-Notice: Defined `options.default` means that if data equals (strict equal `===`, so passing something like Object `{}` will not work) to this value, validation will pass and that the other rules will not be checked (validator, data type...).
+#### options.validator
 
-### options.validator
-
-* type: `Function`
+- **type**: `Function`
+- **added in**: 0.0.0
 
 Passing a function that validate a rule which **return `true` or `false`**.
 
@@ -73,120 +140,34 @@ new Skeletons({
 })
 ```
 
-### options.strictEquals (since 0.2.1)
+### Skeletons.Any
 
-- type: `any`
+Defines any value except `undefined`.
 
-The data that we are verifying have to be equal to this value.
+#### options.exclude
 
-Notice: `options.strictEquals` uses the `===` operator, so passing something like Object `{}` will not work.
+- **type**: `Schema[]` (see "[define schema](https://github.com/timtnleeProject/skeletons#define-schema)")
+- **restriction**: can't be used with [options.include](#optionsinclude)
+- **added in**: 0.0.0
 
-```js
-// define a schema that match only `0`
-const nullNumberSchema = new Skeletons(Skeletons.Number({
-    strictEquals: 0
-});
-```
+A list of [schemas](https://github.com/timtnleeProject/skeletons#define-schema); if data match one of them, validation fails.
 
-## schema defined functions
+#### options.include
 
-Below are schema defined functions and their extra options:
+- **type**: `Schema[]` (see "[define schema](https://github.com/timtnleeProject/skeletons#define-schema)")
+- **restriction**: can't be used with [options.exclude](#optionsexclude)
+- **added in**: 0.0.0
 
-### Skeletons.Number
-
-Defines a number.
-
-**options.allowNaN**
-* type: `Boolean`
-* default: `true`
-
-Allows a `NaN` value or not.
-
-```js
-// define calculable numbers
-const calculableNumberSchema = Skeletons.Number({
-  allowNaN: false
-})
-```
-
-**options.min** (since 0.2.1)
-- type: `number`
-
-The minimum value that the number can take.
-
-```js
-// define positive numbers
-const positiveNumberSchema = Skeletons.Number({
-  min: 0
-})
-```
-
-**options.max** (since 0.2.1)
-- type: `number`
-
-The maximum value that the number can take.
-
-```js
-// define a number that is bellow or equals to the unsigned 8 bits integer limit (256)
-const numberBellowOrEquals256Schema = Skeletons.Number({
-  max: 256
-})
-```
-
-### Skeletons.Boolean
-
-Defines a Boolean.
-
-### Skeletons.Null
-
-Defines a `null` value. See [Must Know](https://github.com/timtnleeProject/skeletons#must-know).
-
-### Skeletons.String
-
-Defines a string.
-
-**option.match** (since 0.2.1)
-- type: `RegExp`
-
-Defines a regular expression that the string have to match.
-
-```js
-// define a word that contains only vowels
-const vowelsWordSchema = new Skeletons(Skeletons.String({
-  match: /^[aeiouy]*$/
-})
-```
-
-**options.minLength** (since 0.2.1)
-- type: `number`
-
-The minimum length of the string.
-
-```js
-// define non empty string
-const nonEmptyStringSchema = Skeletons.String({
-  minLength: 1
-})
-```
-
-**options.maxLength** (since 0.2.1)
-- type: `number`
-
-The maximum length of the string.
-
-```js
-// define a string that can be processed by the Bcrypt algorithm (up to 72 characters)
-const bcryptReadyStringSchema = Skeletons.String({
-  maxLength: 72
-})
-```
+A list of [schemas](https://github.com/timtnleeProject/skeletons#define-schema); if data match them, validation succeeds, otherwise, validation fails.
 
 ### Skeletons.Array
 
 Defines an Array.
 
-**options.item**
-* type: [Schema](https://github.com/timtnleeProject/skeletons#define-schema)
+#### options.item
+
+- **type**: `Schema` (see "[define schema](https://github.com/timtnleeProject/skeletons#define-schema)")
+- **added in**: 0.0.0
 
 Defines the schema for **every item** in this array.
 
@@ -201,20 +182,10 @@ new Skeletons(Skeletons.Array({
 //[ {x: 1, y: 4}, {x: 23, y: 48} ]
 ```
 
-**options.minLength** (since 0.2.1)
-- type: `number`
+#### options.maxLength
 
-The minimum length of the array.
-
-```js
-// define non empty array
-const nonEmptyArraySchema = Skeletons.Array({
-  minLength: 1
-})
-```
-
-**options.maxLength** (since 0.2.1)
-- type: `number`
+- **type**: `number`
+- **added in**: 0.2.1
 
 The maximum length of the array.
 
@@ -225,72 +196,37 @@ const upTo1000ValuesArray = Skeletons.Array({
 })
 ```
 
-### Skeletons.Object
+#### options.minLength
 
-Defines an object `{}`.
+- **type**: `number`
+- **added in**: 0.2.1
 
-**options.class**
-* type: `Function`
-
-Defines that the object has to be an instance of this class.
+The minimum length of the array.
 
 ```js
-new Skeletons(Skeletons.Object({
-  class: Date
-})).validate(new Date())
+// define non empty array
+const nonEmptyArraySchema = new Skeletons(Skeletons.Array({
+  minLength: 1
+}))
 ```
 
-**options.object**
-* type: [object-literal schema](https://github.com/timtnleeProject/skeletons#use-object-literal-to-define-keysvalues)
-Defines keys and schemas for each key of this object.
+### Skeletons.Boolean
 
-```js
-new Skeletons(Skeletons.Object({
-  default: null,
-  object: {
-    a: Number
-  }
-})).validate({
-  a: 1
-})
-```
+Defines a Boolean.
 
-**options.extraKey**
-* type: `Boolean`
-* default: `false`
+### Skeletons.Function
 
-0.0.7 new option, allows keys that are not defined in the schema.
-
-```js
-new Skeletons(
-  Skeletons.Object({
-    extraKey: true,
-    object: {
-      a: Number
-    }
-  })
-).validate({a: 1, b: 'extra key allowed'})
-```
+Defines a function.
 
 ### Skeletons.MapObject
 
 You might want to use a mapping object which has dynamic keys.
 Use MapObject to allow an object that has any number of keys.
 
-**options.keyValidator**
-* type: `Function`
+#### options.item
 
-If keys have a specific pattern, you can pass a function to validate them.
- 
-```js
-keyValidator(key, data)
-```
-
-- The first parameter is the key string.
-- The second parameter is the whole data.
-
-**options.item**
-* type: [Schema](https://github.com/timtnleeProject/skeletons#define-schema)
+- **type**: `Schema` (see "[define schema](https://github.com/timtnleeProject/skeletons#define-schema)")
+- **added in**: 0.0.0
 
 Defines a schema for every key in the object.
 
@@ -304,31 +240,178 @@ new Skeletons.MapObject({
 })
 ```
 
-### Skeletons.Any
+#### options.keyValidator
 
-Defines a value that can be any type (except `undefined`).
+- **type**: `Function`
+- **added in**: 0.0.0
 
-**options.include**
-* type: `[Schema, Schema,...]`
-A list of [schemas](https://github.com/timtnleeProject/skeletons#define-schema); if data matches one of them, validation succeeds, otherwise, validation fails.
+If keys have a specific pattern, you can pass a function to validate them.
+ 
+```js
+keyValidator(key, data)
+```
 
-**options.exclude**
-* type: `[Schema, Schema,...]`
-A list of [schemas](https://github.com/timtnleeProject/skeletons#define-schema); if data matches one of them, validation fails.
+- The first parameter is the key string.
+- The second parameter is the whole data.
 
-`options.exclude` and `options.include` cannot be set in the same schema.
+### Skeletons.Null
 
-### Skeletons.Function
+Defines a `null` value. See "[must know](https://github.com/timtnleeProject/skeletons#must-know)".
 
-Defines a function.
+### Skeletons.Number
+
+Defines a number.
+
+#### options.allowNaN
+
+- **type**: `Boolean`
+- **default**: `true`
+- **added in**: 0.0.0
+
+Allows a `NaN` value or not.
+
+```js
+// define calculable numbers
+const calculableNumberSchema = new Skeletons(Skeletons.Number({
+  allowNaN: false
+}))
+```
+
+#### options.max
+
+- **type**: `Number`
+- **added in**: 0.2.1
+
+The maximum value that the number can take.
+
+```js
+// define a number that is bellow or equals to the unsigned 8 bits integer limit (256)
+const numberBellowOrEquals256Schema = new Skeletons(Skeletons.Number({
+  max: 256
+}))
+```
+
+#### options.min
+
+- **type**: `Number`
+- **added in**: 0.2.1
+
+The minimum value that the number can take.
+
+```js
+// define positive numbers
+const positiveNumberSchema = new Skeletons(Skeletons.Number({
+  min: 0
+}))
+```
+
+### Skeletons.Object
+
+Defines an object `{}`.
+
+#### options.class
+
+- **type**: `Function`
+- **added in**: 0.0.0
+
+Defines that the object has to be an instance of this class.
+
+```js
+new Skeletons(Skeletons.Object({
+  class: Date
+})).validate(new Date())
+```
+
+#### options.extraKey
+
+- **type**: `Boolean`
+- **default**: `false`
+- **added in**: 0.0.7
+
+Allows keys that are not defined in the schema.
+
+```js
+new Skeletons(
+  Skeletons.Object({
+    extraKey: true,
+    object: {
+      a: Number
+    }
+  })
+).validate({a: 1, b: 'extra key allowed'})
+```
+
+#### options.object
+
+- **type**: `Object` (see "[object literal](https://github.com/timtnleeProject/skeletons#object-literal)")
+- **added in**: 0.0.0
+
+Defines keys and schemas for each key of this object.
+
+```js
+new Skeletons(Skeletons.Object({
+  default: null,
+  object: {
+    a: Number
+  }
+})).validate({
+  a: 1
+})
+```
+
+### Skeletons.String
+
+Defines a string.
+
+#### options.match
+
+- **type**: `RegExp`
+- **added in**: 0.2.1
+
+Defines a regular expression that the string have to match.
+
+```js
+// define a word that contains only vowels
+const vowelsWordSchema = new Skeletons(Skeletons.String({
+  match: /^[aeiouy]*$/
+})
+```
+
+### options.maxLength
+
+- **type**: `number`
+- **added in**: 0.2.1
+
+The maximum length of the string.
+
+```js
+// define a string that can be processed by the Bcrypt algorithm (up to 72 characters)
+const bcryptReadyStringSchema = new Skeletons(Skeletons.String({
+  maxLength: 72
+}))
+```
+
+### options.minLength
+
+- **type**: `number`
+- **added in**: 0.2.1
+
+The minimum length of the string.
+
+```js
+// define non empty string
+const nonEmptyStringSchema = new Skeletons(Skeletons.String({
+  minLength: 1
+}))
+```
 
 ### Skeletons.Symbol
 
 Defines a Symbol.
 
-## other function
+## Miscellaneous
 
-### Skeletons.typeof(data)
+### Skeletons.typeof
 
 **return**: string
 
