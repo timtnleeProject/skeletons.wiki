@@ -1,5 +1,3 @@
-# Skeletons static functions
-
 ## Table of Content
 
 - [Schema Factories](#schema-factories)
